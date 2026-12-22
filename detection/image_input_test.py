@@ -49,7 +49,7 @@ def main():
                 (10, h - 12), cv2.FONT_HERSHEY_SIMPLEX,
                 0.6, (120, 120, 120), 1, cv2.LINE_AA)
 
-    cv2.imshow("JARVIS — Image Input Test", frame)
+    cv2.imshow("ARGUS — Image Input Test", frame)
 
     while True:
         key = cv2.waitKey(0) & 0xFF

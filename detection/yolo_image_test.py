@@ -67,7 +67,7 @@ def main():
 
     # Also show in a window
     print("[INFO] Showing annotated image. Press any key to close.")
-    cv2.imshow("JARVIS — YOLO Image Detection", annotated)
+    cv2.imshow("ARGUS — YOLO Image Detection", annotated)
     cv2.waitKey(0)
     cv2.destroyAllWindows()
     print("[DONE]")

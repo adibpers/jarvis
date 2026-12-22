@@ -5,7 +5,7 @@ from .policy import get_action_permission
 from .rules import is_action_allowed, requires_approval
 import logging
 
-logger = logging.getLogger("jarvis.guardrails")
+logger = logging.getLogger("argus.guardrails")
 
 class GuardrailException(Exception):
     pass

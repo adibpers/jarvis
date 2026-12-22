@@ -197,7 +197,7 @@ class SimulationEngine:
         elif "backup power" in fix_action_lower:
             self.controls["supply_voltage"] = 400.0
             
-        # Logging rule: append to the hash-chained log on user fix and JARVIS fix.
+        # Logging rule: append to the hash-chained log on user fix and ARGUS fix.
         insert_event(
             event_type="simulation",
             source_file="Interactive Simulation",

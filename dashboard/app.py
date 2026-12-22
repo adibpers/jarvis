@@ -1,6 +1,6 @@
 """
 dashboard/app.py
-JARVIS Dashboard — Industrial Design System
+ARGUS Dashboard — Industrial Design System
 Dark Graphite / Frosted Slate / Operational Signal Colors
 
 Run with:
@@ -50,7 +50,7 @@ from agent.shift_report import generate_shift_report
 
 # ── Page Configuration ────────────────────────────────────────────────────────
 st.set_page_config(
-    page_title="JARVIS — Industrial Monitor",
+    page_title="ARGUS — Industrial Monitor",
     page_icon="▪",
     layout="wide",
     initial_sidebar_state="collapsed",
@@ -626,7 +626,7 @@ st.markdown(
     """
 <div class="top-bar">
     <div class="brand">
-        <span style="font-weight:800; letter-spacing:0.18em; color:#F3F3EE;">JARVIS</span>
+        <span style="font-weight:800; letter-spacing:0.18em; color:#F3F3EE;">ARGUS</span>
         <span style="font-size:10px; font-weight:600; color:#777A73; letter-spacing:0.12em; margin-left:10px;">INDUSTRIAL MONITOR // NODE-01</span>
     </div>
     <div class="status">
@@ -648,7 +648,7 @@ NAV_OPTIONS = [
     "Upload & Inspect",
     "Pending Actions",
     "Reasoning Trail",
-    "Ask JARVIS",
+    "Ask ARGUS",
     "Risk Trends",
     "Worker Records",
     "Audit Reports",
@@ -1060,7 +1060,7 @@ elif page == "Upload & Inspect":
 elif page == "Trigger Console":
     st.markdown(
         '<div class="page-title"><h2>Trigger Console</h2></div>'
-        '<p class="page-subtitle">Create a controlled simulation event for JARVIS to analyze.</p>',
+        '<p class="page-subtitle">Create a controlled simulation event for ARGUS to analyze.</p>',
         unsafe_allow_html=True,
     )
 
@@ -1438,7 +1438,7 @@ elif page == "Audit Reports":
             st.download_button(
                 label="Export CSV",
                 data=csv_data,
-                file_name=f"jarvis_audit_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv",
+                file_name=f"argus_audit_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv",
                 mime="text/csv",
                 use_container_width=True,
             )
@@ -1537,18 +1537,18 @@ elif page == "Shift Handover":
 
 
 # ══════════════════════════════════════════════════════════════════════════════
-#  PAGE: ASK JARVIS (Placeholder)
+#  PAGE: ASK ARGUS (Placeholder)
 # ══════════════════════════════════════════════════════════════════════════════
-elif page == "Ask JARVIS":
+elif page == "Ask ARGUS":
     st.markdown(
-        '<div class="page-title"><h2>Ask JARVIS</h2></div>'
-        '<p class="page-subtitle">Conversational query interface for JARVIS reasoning.</p>',
+        '<div class="page-title"><h2>Ask ARGUS</h2></div>'
+        '<p class="page-subtitle">Conversational query interface for ARGUS reasoning.</p>',
         unsafe_allow_html=True,
     )
     st.markdown(
         """
 <div class="placeholder-panel">
-    <div class="ph-title">Ask JARVIS</div>
+    <div class="ph-title">Ask ARGUS</div>
     <div class="ph-desc">Conversational AI query interface — available in a future release.</div>
 </div>
 """,

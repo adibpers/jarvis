@@ -35,7 +35,7 @@ def count_files(folder: Path, ext: str) -> int:
 
 def main():
     print("=" * 60)
-    print(" Jarvis — PPE Dataset Download (Step 8)")
+    print(" Argus — PPE Dataset Download (Step 8)")
     print("=" * 60)
 
     DEST_DIR.mkdir(parents=True, exist_ok=True)

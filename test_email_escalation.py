@@ -28,7 +28,7 @@ print(f"Fired: {res3.get('fired')}, Severity: {res3.get('severity')}, Transition
 print(f"Sent: {res3.get('sent')}, Failed: {res3.get('failed')}")
 
 print("\n--- Database Validation: email_notifications ---")
-conn = sqlite3.connect('database/jarvis.db')
+conn = sqlite3.connect('database/argus.db')
 conn.row_factory = sqlite3.Row
 cursor = conn.cursor()
 cursor.execute("SELECT event_id, recipient, status, sent_at, error_message FROM email_notifications ORDER BY sent_at DESC LIMIT 5")

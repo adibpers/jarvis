@@ -1,6 +1,6 @@
-# JARVIS — Project Structure, File Directory & Dependencies Guide
+# ARGUS — Project Structure, File Directory & Dependencies Guide
 
-This document provides a comprehensive, file-by-file and package-by-package technical reference for the **JARVIS** (Joint Autonomous Reasoning & Vision Inspection System) project. It details why every dependency exists, where it is consumed in the codebase, which backend architecture is implemented and why, and the exact purpose of every file and directory in the repository.
+This document provides a comprehensive, file-by-file and package-by-package technical reference for the **ARGUS** (Joint Autonomous Reasoning & Vision Inspection System) project. It details why every dependency exists, where it is consumed in the codebase, which backend architecture is implemented and why, and the exact purpose of every file and directory in the repository.
 
 ---
 
@@ -39,7 +39,7 @@ This document provides a comprehensive, file-by-file and package-by-package tech
 
 ### Which Backend is Used?
 
-JARVIS uses **FastAPI + Python** served by **Uvicorn** (ASGI server) as its primary backend and REST API engine.
+ARGUS uses **FastAPI + Python** served by **Uvicorn** (ASGI server) as its primary backend and REST API engine.
 
 ```text
 ┌──────────────────────────────────────────────┐
@@ -65,10 +65,10 @@ JARVIS uses **FastAPI + Python** served by **Uvicorn** (ASGI server) as its prim
 ### Why FastAPI is Used for the Backend
 
 1. **Decoupled Client-Server Architecture:**
-   - Early prototypes of JARVIS relied on Streamlit, where UI rendering and Python execution are coupled in a single monolithic process that reruns from top to bottom on every user action.
+   - Early prototypes of ARGUS relied on Streamlit, where UI rendering and Python execution are coupled in a single monolithic process that reruns from top to bottom on every user action.
    - FastAPI decouples the user interface from backend execution. The frontend is a standalone, lightweight HTML5/CSS3/JavaScript single-page application (SPA). The backend functions as an independent, stateless REST API.
 2. **High Asynchronous Performance (ASGI):**
-   - Built on top of **Starlette** and **Pydantic**, FastAPI is one of the fastest Python frameworks available. Its native asynchronous event loop (`async`/`await`) allows JARVIS to handle concurrent client polling, simulation heartbeats, and image processing without blocking worker threads.
+   - Built on top of **Starlette** and **Pydantic**, FastAPI is one of the fastest Python frameworks available. Its native asynchronous event loop (`async`/`await`) allows ARGUS to handle concurrent client polling, simulation heartbeats, and image processing without blocking worker threads.
 3. **Strict Data Validation & Type Safety:**
    - FastAPI leverages Pydantic schemas (e.g., `ApprovalRequest`, `TriggerRequest`, `AIConfigTestRequest`) to automatically validate incoming JSON payloads, reject malformed requests with standard HTTP 422 errors, and serialize Python dictionaries into predictable JSON structures.
 4. **Direct Python AI Ecosystem Integration:**
@@ -101,7 +101,7 @@ Below is the complete breakdown of every package specified in `requirements.txt`
 
 #### `deepface`
 
-* **Purpose & Justification:** A lightweight face recognition and facial attribute analysis framework. In the JARVIS system, it is designated to identify worker identity from facial features in captured camera frames, enabling per-worker violation tracking and probation record management.
+* **Purpose & Justification:** A lightweight face recognition and facial attribute analysis framework. In the ARGUS system, it is designated to identify worker identity from facial features in captured camera frames, enabling per-worker violation tracking and probation record management.
 * **Where Used in Codebase:**
   - Listed in project requirements and architecture specifications for worker identification and facial verification in the Worker Records module.
 
@@ -153,7 +153,7 @@ Below is the complete breakdown of every package specified in `requirements.txt`
 
 #### `openai`
 
-* **Purpose & Justification:** Official OpenAI client SDK. Used by the JARVIS reasoning agent to query Large Language Models (GPT-4o, OpenAI-compatible NVIDIA NIM endpoints, or OpenRouter endpoints) to generate plain-English shift briefings and incident analyses.
+* **Purpose & Justification:** Official OpenAI client SDK. Used by the ARGUS reasoning agent to query Large Language Models (GPT-4o, OpenAI-compatible NVIDIA NIM endpoints, or OpenRouter endpoints) to generate plain-English shift briefings and incident analyses.
 * **Where Used in Codebase:**
   - `agent/shift_report.py` (executes LLM calls in `generate_shift_report()` to summarize incidents over selected shift intervals).
   - `api/main.py` (manages AI gateway status and configuration).
@@ -176,7 +176,7 @@ Below is the complete breakdown of every package specified in `requirements.txt`
 
 #### `plyer`
 
-* **Purpose & Justification:** A cross-platform Python library for native system features. Used in JARVIS to trigger local desktop push notifications when critical safety violations (fire or mechanical jams) occur.
+* **Purpose & Justification:** A cross-platform Python library for native system features. Used in ARGUS to trigger local desktop push notifications when critical safety violations (fire or mechanical jams) occur.
 * **Where Used in Codebase:**
   - `alerts/` package (triggers instant supervisor desktop notifications on critical alerts).
 
@@ -275,7 +275,7 @@ Below is the complete breakdown of every package specified in `requirements.txt`
 
 #### `fastapi`
 
-* **Purpose & Justification:** Modern, high-performance web API framework. Serves as the primary REST API backend for the entire JARVIS web application, handling HTTP routing, request validation, authentication, and state reporting.
+* **Purpose & Justification:** Modern, high-performance web API framework. Serves as the primary REST API backend for the entire ARGUS web application, handling HTTP routing, request validation, authentication, and state reporting.
 * **Where Used in Codebase:**
   - `api/main.py` (defines endpoints: `/api/health`, `/api/status`, `/api/events`, `/api/events/pending`, `/api/approvals`, `/api/simulation/trigger`, `/api/machines`, `/api/ai/config`, `/api/ai/reason`).
 
@@ -289,10 +289,10 @@ Below is the complete breakdown of every package specified in `requirements.txt`
 
 ## 3. Complete Repository Directory and File Breakdown
 
-Below is an exhaustive inventory of every directory and file in `jarvis/`, explaining **why** it was created and **what** it is used for.
+Below is an exhaustive inventory of every directory and file in `argus/`, explaining **why** it was created and **what** it is used for.
 
 ```text
-jarvis/
+argus/
 ├── .env.example
 ├── .gitignore
 ├── execution_log.md
@@ -318,7 +318,7 @@ jarvis/
 ├── database/
 │   ├── __init__.py
 │   ├── db.py
-│   └── jarvis.db
+│   └── argus.db
 ├── detection/
 │   ├── __init__.py
 │   ├── check_yolo26.py
@@ -413,7 +413,7 @@ jarvis/
 
 #### `api/main.py`
 
-* **Why Created:** Houses the FastAPI backend application that powers the modern JARVIS web interface.
+* **Why Created:** Houses the FastAPI backend application that powers the modern ARGUS web interface.
 * **What Used For:** Exposes REST endpoints consumed by the frontend:
   - `GET /` — API root information.
   - `GET /api/health` — Health check endpoint queried by the frontend header indicator.
@@ -444,7 +444,7 @@ The modern frontend is built with pure **HTML5, CSS3, and Vanilla JavaScript**, 
   5. **Worker Records (`#worker-records`):** Tabular roster of workers, safety compliance ratings, incident counts, and probation statuses.
   6. **Audit Reports (`#audit-reports`):** Catalog of generated quarterly and monthly compliance reports with PDF export actions.
   7. **Risk Trends (`#risk-trends`):** Safety analytics overview highlighting 30-day violation trends and risk distributions.
-  8. **Ask JARVIS (`#ask-jarvis`):** Natural-language conversational interface with built-in guardrail advisory blocks.
+  8. **Ask ARGUS (`#ask-argus`):** Natural-language conversational interface with built-in guardrail advisory blocks.
   9. **Upload & Inspect (`#upload-inspect`):** Manual media inspection portal for uploading and analyzing plant images and videos.
   10. **Shift Handover (`#shift-handover`):** Automated shift summarization briefing and sign-off panel for oncoming supervisors.
   11. **Audit Verification (`#audit-verification`):** Cryptographic verification table displaying SHA-256 hash chains (`record_hash` + `prev_hash`) proving audit trail immutability.
@@ -484,7 +484,7 @@ The modern frontend is built with pure **HTML5, CSS3, and Vanilla JavaScript**, 
   - **Telemetry Refresh:** Polls `/api/status` and `/api/machines` every 5 seconds to update summary metrics and facility map states.
   - **Approval Queue Handling:** Fetches pending events, renders action cards, and sends `POST /api/approvals` on manager click.
   - **Simulation Console:** Binds trigger buttons to `POST /api/simulation/trigger` to inject test events.
-  - **Chat Simulation:** Manages the Ask JARVIS chat interface and displays guardrail enforcement responses.
+  - **Chat Simulation:** Manages the Ask ARGUS chat interface and displays guardrail enforcement responses.
 
 ---
 
@@ -497,7 +497,7 @@ The modern frontend is built with pure **HTML5, CSS3, and Vanilla JavaScript**, 
 
 #### `agent/reasoner.py`
 
-* **Why Created:** Encapsulates the core agentic reasoning logic of JARVIS.
+* **Why Created:** Encapsulates the core agentic reasoning logic of ARGUS.
 * **What Used For:**
   - Evaluates raw detection payloads from YOLO or conveyor simulation.
   - Determines operational category (`safety`, `mechanical`, `technical`).
@@ -523,13 +523,13 @@ The modern frontend is built with pure **HTML5, CSS3, and Vanilla JavaScript**, 
 
 * **Why Created:** The Data Access Layer (DAL) for all persistent storage operations.
 * **What Used For:**
-  - Automatically initializes `database/jarvis.db` with WAL (Write-Ahead Logging) mode.
+  - Automatically initializes `database/argus.db` with WAL (Write-Ahead Logging) mode.
   - Manages the `events` table (recording timestamps, event types, raw YOLO detection JSON, severity, proposed actions, approval status, and timestamps).
   - Manages the `conveyor_state` table.
   - Implements **SHA-256 cryptographic hash-chaining**: computes `record_hash = sha256(payload + prev_hash)` for every row, making the historical audit trail tamper-evident.
   - Provides query functions: `get_all_events()`, `get_pending_events()`, `get_event_stats()`, `update_approval()`.
 
-#### `database/jarvis.db`
+#### `database/argus.db`
 
 * **Why Created:** The active SQLite database file.
 * **What Used For:** Stores all runtime event logs, conveyor states, and approval records. Auto-generated if not present.

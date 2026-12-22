@@ -1,6 +1,6 @@
 """
 reports/export.py
-Audit Report Exporter for JARVIS.
+Audit Report Exporter for ARGUS.
 
 Provides:
 - export_events_to_csv: Converts SQLite event records into CSV string or file

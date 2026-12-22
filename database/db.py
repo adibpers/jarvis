@@ -1,6 +1,6 @@
 """
 database/db.py
-SQLite database layer for JARVIS event logging.
+SQLite database layer for ARGUS event logging.
 Schema matches TDS Section 3.
 """
 
@@ -12,7 +12,7 @@ from datetime import datetime, timedelta
 from typing import Optional, Dict, Any, List
 
 
-DB_PATH = Path(__file__).resolve().parent / "jarvis.db"
+DB_PATH = Path(__file__).resolve().parent / "argus.db"
 
 
 def get_connection() -> sqlite3.Connection:
@@ -410,7 +410,7 @@ def seed_demo_data():
     conn = get_connection()
     demo_workers = [
         ("W-101", "Adib Patel", "Project Lead & Senior Tech", "Control Station A", "Morning (08:00 - 16:00)", 0, "Clear", "-", "Group 12 Project Lead. Completed 42 consecutive zero-incident shifts. Validated 18 human approval requests and stayed 100% PPE-compliant. No safety infractions on record."),
-        ("W-102", "Rudra Sagar", "Automation & Conveyor Specialist", "Processing Sector B", "Morning (08:00 - 16:00)", 1, "Clear", "2026-09-02", "Group 12 member. On 2026-09-02 he entered Processing Sector B without protective gloves while resetting SIM-01 sensors. He corrected the violation within 2 minutes after a JARVIS audio alert. Completed 38 later shifts with no repeat."),
+        ("W-102", "Rudra Sagar", "Automation & Conveyor Specialist", "Processing Sector B", "Morning (08:00 - 16:00)", 1, "Clear", "2026-09-02", "Group 12 member. On 2026-09-02 he entered Processing Sector B without protective gloves while resetting SIM-01 sensors. He corrected the violation within 2 minutes after a ARGUS audio alert. Completed 38 later shifts with no repeat."),
         ("W-103", "Abhishek Chavan", "Safety Compliance Inspector", "Safety Audit Floor", "Morning (08:00 - 16:00)", 0, "Clear", "-", "Group 12 member. Verified over 140 automated vision detections and SHA-256 hash chains. Zero personal safety infractions. Regularly approves pending actions as inspector."),
         ("W-8472", "Sarah Miller", "Material Handling Specialist", "Logistics & Loading Dock", "Afternoon (16:00 - 00:00)", 3, "Probation", "2026-09-01", "Three recorded infractions: (1) missing steel-toe boots in the loading bay; (2) missing high-vis vest near the forklift lane; (3) delayed evacuation during a simulated smoke alarm on 2026-09-01. Currently on mandatory safety probation with daily gear checks."),
         ("W-1044", "Marcus Lopez", "Processing Line Operator", "Assembly Sector 3", "Night (00:00 - 08:00)", 2, "Flagged", "2026-09-10", "Operated the processing conveyor without eye protection on 2026-09-10. Previously entered the machine perimeter during a mechanical jam on 2026-06-01. Scheduled for refresher training; status Flagged."),

@@ -78,7 +78,7 @@ def main():
                         (10, h - 22), cv2.FONT_HERSHEY_SIMPLEX,
                         0.45, (180, 180, 180), 1)
 
-            cv2.imshow("JARVIS — Video Input Test", frame)
+            cv2.imshow("ARGUS — Video Input Test", frame)
 
         key = cv2.waitKey(delay_ms) & 0xFF
         if key == ord('q') or key == 27:

@@ -24,7 +24,7 @@ from pathlib import Path
 from datetime import datetime
 from typing import List, Dict
 
-DB_PATH = Path(__file__).resolve().parent.parent / "database" / "jarvis.db"
+DB_PATH = Path(__file__).resolve().parent.parent / "database" / "argus.db"
 
 # Starting value for the simulated temperature. This is a placeholder chosen
 # so the machine starts inside the "nominal" band defined in agent/routing.py;

@@ -21,7 +21,7 @@ function initThemeToggle() {
         const nextTheme = document.documentElement.dataset.theme === "day" ? "night" : "day";
         document.documentElement.dataset.theme = nextTheme;
         try {
-            localStorage.setItem("jarvis-theme", nextTheme);
+            localStorage.setItem("argus-theme", nextTheme);
         } catch (_) {
             // The live preference still works when storage is unavailable.
         }
@@ -630,7 +630,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         detail.innerHTML = `
                             <p><strong>${worker.name}</strong> (${worker.worker_code}) · ${worker.shift || ""}</p>
                             <p>${worker.history_summary || "No written history on file."}</p>
-                            <p style="margin-top: var(--space-3); font-size: 0.75rem; color: var(--color-text-muted);">Ask JARVIS: “What has ${worker.name} done?”</p>
+                            <p style="margin-top: var(--space-3); font-size: 0.75rem; color: var(--color-text-muted);">Ask ARGUS: “What has ${worker.name} done?”</p>
                             <ul style="margin-top: var(--space-3); padding-left: 18px;">${eventHtml}</ul>
                         `;
                         card.style.display = "block";
@@ -1119,7 +1119,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Ask JARVIS Logic (Guardrail Validation + LLM Response)
+    // Ask ARGUS Logic (Guardrail Validation + LLM Response)
     const chatInput = document.getElementById("chat-input");
     const chatSendBtn = document.getElementById("btn-chat-send");
     const chatHistory = document.getElementById("chat-history");
@@ -1198,7 +1198,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 aiMsg.innerHTML = `<div style="background: var(--color-surface); padding: var(--space-4); border-radius: var(--radius-md); font-size: 0.875rem; max-width: 85%; border: 1px solid var(--status-normal); box-shadow: var(--shadow-card); line-height: 1.55;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; border-bottom:1px solid var(--message-rule); padding-bottom:6px;">
                         <span class="badge badge-normal" style="font-size:0.7rem;">✓ GUARDRAIL: PASSED</span>
-                        <span style="font-size:0.75rem; color:var(--color-muted); font-family:var(--font-mono);">${data.provider || 'JARVIS Reasoning Engine'}</span>
+                        <span style="font-size:0.75rem; color:var(--color-muted); font-family:var(--font-mono);">${data.provider || 'ARGUS Reasoning Engine'}</span>
                     </div>
                     <div>${formatMarkdown(data.response)}</div>
                 </div>`;
@@ -1224,7 +1224,7 @@ document.addEventListener("DOMContentLoaded", () => {
             errorMsg.style.marginBottom = "var(--space-4)";
             errorMsg.style.display = "flex";
             errorMsg.innerHTML = `<div style="background: var(--color-surface); padding: var(--space-3); border-radius: var(--radius-md); font-size: 0.875rem; max-width: 85%; border: 1px solid var(--status-critical); color: var(--status-critical);">
-                <strong>Communication Error:</strong> Could not connect to JARVIS API at :8000. Please ensure the backend is running.
+                <strong>Communication Error:</strong> Could not connect to ARGUS API at :8000. Please ensure the backend is running.
             </div>`;
             chatHistory.appendChild(errorMsg);
             chatHistory.scrollTop = chatHistory.scrollHeight;
@@ -1236,8 +1236,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
-window.JARVIS = window.JARVIS || {};
-window.JARVIS.Simulation = (function() {
+window.ARGUS = window.ARGUS || {};
+window.ARGUS.Simulation = (function() {
     let pollInterval = null;
     let lastEventId = 0;
 
@@ -1305,7 +1305,7 @@ window.JARVIS.Simulation = (function() {
             <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid var(--color-border); padding-bottom:4px;">
                 <span style="font-family:monospace; color:var(--color-text-secondary);">${s}</span>
                 <span style="font-weight:bold; font-family:monospace;">${val}</span>
-                <select onchange="window.JARVIS.Simulation.corrupt('${s}', this.value)" style="padding:2px; font-size:0.7rem; background:var(--color-surface); border:1px solid var(--color-border); color:var(--color-text);">
+                <select onchange="window.ARGUS.Simulation.corrupt('${s}', this.value)" style="padding:2px; font-size:0.7rem; background:var(--color-surface); border:1px solid var(--color-border); color:var(--color-text);">
                     <option value="none">Nominal</option>
                     <option value="drift">Drift (+)</option>
                     <option value="dropout">Dropout (0)</option>
@@ -1380,7 +1380,7 @@ window.JARVIS.Simulation = (function() {
                 
                 const entry = document.createElement("div");
                 entry.style.marginTop = "8px";
-                entry.innerHTML = `[${time}] <span class="${colorClass}">JARVIS: Detected ${detText} (${e.category})</span>`;
+                entry.innerHTML = `[${time}] <span class="${colorClass}">ARGUS: Detected ${detText} (${e.category})</span>`;
                 term.appendChild(entry);
                 
                 if (e.proposed_action && e.proposed_action !== "None") {
@@ -1428,4 +1428,4 @@ window.JARVIS.Simulation = (function() {
     return { init, applyFix, corrupt };
 })();
 
-window.initSimulationView = window.JARVIS.Simulation.init;
+window.initSimulationView = window.ARGUS.Simulation.init;

@@ -1,4 +1,4 @@
-# JARVIS — Requirements & File-by-File Breakdown
+# ARGUS — Requirements & File-by-File Breakdown
 
 This document provides a detailed breakdown of **every Python dependency** in `requirements.txt`, **which backend is used and why**, and **every single folder and file** in the repository: why it was created, what it is used for, and where it connects.
 
@@ -8,7 +8,7 @@ This document provides a detailed breakdown of **every Python dependency** in `r
 
 ### The Backend: **FastAPI + Python (Served via Uvicorn ASGI)**
 
-JARVIS uses **FastAPI** as its primary REST API backend, served asynchronously on port `8000` via **Uvicorn**.
+ARGUS uses **FastAPI** as its primary REST API backend, served asynchronously on port `8000` via **Uvicorn**.
 
 ```text
 ┌─────────────────────────────────────────────────────────────┐
@@ -131,7 +131,7 @@ Below is the complete analysis of every library in `requirements.txt`:
 ### `frontend/` — Web Application Client
 * **`frontend/index.html`**
   - *Why Created:* The Single Page Application (SPA) HTML shell.
-  - *What Used For:* Declares the global header, navigation bar, API status badge, and HTML containers for all 12 views: Floor View, Trigger Console, Reasoning Trail, Pending Actions, Worker Records, Audit Reports, Risk Trends, Ask JARVIS, Upload & Inspect, Shift Handover, Audit Verification, Alert Setup.
+  - *What Used For:* Declares the global header, navigation bar, API status badge, and HTML containers for all 12 views: Floor View, Trigger Console, Reasoning Trail, Pending Actions, Worker Records, Audit Reports, Risk Trends, Ask ARGUS, Upload & Inspect, Shift Handover, Audit Verification, Alert Setup.
 * **`frontend/css/reset.css`**
   - *Why Created:* Cross-browser style normalization.
   - *What Used For:* Resets default browser margins, padding, and box-sizing to ensure consistent rendering across browsers.
@@ -172,7 +172,7 @@ Below is the complete analysis of every library in `requirements.txt`:
 * **`database/db.py`**
   - *Why Created:* SQLite Data Access Layer (DAL).
   - *What Used For:* Automatically creates the SQLite database and schemas (`events`, `conveyor_state`); implements SHA-256 cryptographic hash-chaining (`record_hash` + `prev_hash`); provides querying and approval update functions.
-* **`database/jarvis.db`**
+* **`database/argus.db`**
   - *Why Created:* Live SQLite database file.
   - *What Used For:* Persists all historical incident records, approval states, and conveyor telemetry.
 

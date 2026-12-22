@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARGUS 3D Factory Floor</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <!-- Top Utility + Tour Header -->
+    <header class="top-bar" id="top-bar">
+      <div class="utility-row">
+        <div class="brand-block">
+          <h1 class="brand-title">ARGUS 3D FLOOR</h1>
+          <div class="kpi-strip" id="kpi-strip" aria-label="Plant status KPIs">
+            <span class="kpi-chip"><i class="kpi-dot is-healthy" id="kpi-health-dot"></i><span id="kpi-health">100% Health</span></span>
+            <span class="kpi-chip" id="kpi-running">9/9 Run</span>
+            <span class="kpi-chip" id="kpi-ppe">100% PPE</span>
+            <span class="kpi-chip" id="kpi-shipped">Shipped: 1</span>
+          </div>
+          <button type="button" class="backend-pill" id="btn-backend-status" title="Click to probe FastAPI backend at http://127.0.0.1:8000">Backend: offline</button>
+          <button type="button" class="backend-pill" id="btn-mail-status" aria-pressed="true" title="Click to toggle Auto-Mail">Mail: checking…</button>
+          <span class="gate-pill" id="gate-status">GATE: WORKER A (PPE OK)</span>
+        </div>
+
+        <div class="utility-actions">
+          <button type="button" class="btn btn-toggle" id="btn-cam-mode" aria-pressed="false">Mode: Overview (V)</button>
+          <button type="button" class="btn" id="btn-matrix" aria-expanded="false">Plant Matrix</button>
+          <button type="button" class="btn" id="btn-problems" aria-expanded="false">Problems</button>
+          <button type="button" class="btn" id="btn-workers" aria-expanded="false">Workers</button>
+          <button type="button" class="btn" id="btn-vision" aria-expanded="false">Vision Cam</button>
+          <button type="button" class="btn" id="btn-graph" aria-expanded="false">Graph</button>
+          <button type="button" class="btn" id="btn-log" aria-expanded="false">Event Log</button>
+          <button type="button" class="btn is-active" id="btn-sound" aria-pressed="true">Sound: ON (M)</button>
+          <button type="button" class="btn btn-yellow" id="btn-reset">Reset floor</button>
+          <button type="button" class="btn" id="btn-help" aria-label="Show key bindings">?</button>
+        </div>
+      </div>
+
+      <nav class="tour-row" aria-label="Machine tour bar">
+        <span class="tour-label">TOUR</span>
+        <div class="tour-list" id="tour-list"></div>
+      </nav>
+    </header>
+
+    <!-- Main 3D Stage & HUD Overlays -->
+    <main class="stage-main" id="stage-main">
+      <div class="canvas-host" id="canvas-host" aria-label="Interactive 3D factory floor"></div>
+
+      <!-- Subtle Walk Mode Crosshair & Toast Popups -->
+      <div class="walk-crosshair" id="walk-crosshair" hidden aria-hidden="true"></div>
+      <div class="toast-host" id="toast-host" aria-live="polite"></div>
+
+      <!-- Restore hint shown only when panels hidden with H -->
+      <button type="button" class="hud-restore-chip" id="btn-restore-hud" hidden>Panels hidden — Press H to show</button>
+
+      <div class="hud-layer" id="hud-layer">
+        <!-- Left Drawer: Machine Panel / Problems Catalog / Workers Panel -->
+        <aside class="panel panel-left scroller" id="left-drawer" hidden aria-label="Selected machine, problems library, or workers control">
+          <div class="panel-head">
+            <h2 class="panel-title" id="left-panel-title">MACHINE</h2>
+            <div class="panel-head-actions">
+              <button type="button" class="btn" id="btn-back-problems" hidden>Problems</button>
+              <button type="button" class="btn" id="btn-close-left" aria-label="Close panel">Close</button>
+            </div>
+          </div>
+          <div id="left-panel-body"></div>
+        </aside>
+
+        <!-- Event Log & Mail Audit Drawer -->
+        <section class="panel panel-log scroller" id="log-drawer" hidden aria-label="Tamper-evident event log and real mail audit">
+          <div class="panel-head">
+            <h2 class="panel-title">EVENT LOG</h2>
+            <div class="log-head-actions">
+              <button type="button" class="btn btn-yellow" id="btn-verify-log">Verify log</button>
+              <button type="button" class="btn btn-accent" id="btn-tamper-log">Tamper with one entry</button>
+              <button type="button" class="btn" id="btn-test-mail">Send test mail</button>
+              <button type="button" class="btn" id="btn-close-log">Close</button>
+            </div>
+          </div>
+          <div class="verify-banner" id="verify-banner" hidden></div>
+          <div class="log-table-wrap" id="log-list"></div>
+          <div class="mail-audit-wrap" id="mail-audit-list"></div>
+        </section>
+
+        <!-- Right Permanent Panel: Pinned Pending Approvals + ARGUS Reasoning -->
+        <aside class="panel panel-right scroller" id="argus-panel" aria-label="ARGUS live reasoning and pending actions">
+          <div class="panel-head">
+            <h2 class="panel-title">ARGUS</h2>
+            <div class="panel-head-actions">
+              <span class="queue-pill" id="queue-count">Nominal</span>
+              <button type="button" class="btn" id="btn-collapse-argus" title="Collapse ARGUS panel">Hide</button>
+            </div>
+          </div>
+          <div id="argus-pending-host"></div>
+          <div id="argus-shelved-host"></div>
+          <div class="queue-strip" id="queue-strip" hidden></div>
+          <div id="argus-body"></div>
+        </aside>
+        <button type="button" class="argus-expand-chip" id="btn-expand-argus" hidden>Show ARGUS</button>
+
+        <!-- Bottom-Left 2D Top-Down Mini-Map -->
+        <section class="minimap-box" id="minimap-box" aria-label="2D top-down factory mini-map">
+          <div class="minimap-head">
+            <span class="minimap-title">FLOOR MAP</span>
+            <span class="minimap-hint">Click dot to fly</span>
+          </div>
+          <canvas id="minimap-canvas" width="248" height="162"></canvas>
+        </section>
+
+        <!-- Bottom-Center Demo Presets + Walk Controls Pill -->
+        <div class="bottom-center-stack">
+          <div class="estop-prompt" id="estop-prompt" hidden></div>
+          <div class="walk-hint-bar" id="walk-hint-bar" hidden>
+            Walk: WASD move · Shift sprint · Space hop · F Enter machine · E E-Stop · Drag/Dbl-click look · V Overview
+          </div>
+          <nav class="presets-bar" id="presets-bar" aria-label="Quick demo presets">
+            <button type="button" class="btn preset-btn" data-preset="oven_overheats">Oven overheats</button>
+            <button type="button" class="btn preset-btn" data-preset="worker_no_helmet">Worker without helmet</button>
+            <button type="button" class="btn preset-btn" data-preset="conveyor_jam">Conveyor jam</button>
+            <button type="button" class="btn preset-btn" data-preset="sensor_lies">Sensor lies</button>
+            <button type="button" class="btn preset-btn" data-preset="fire">Fire</button>
+            <button type="button" class="btn btn-yellow" id="btn-more-problems">All Problems (25)</button>
+          </nav>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Key Bindings Dialog (?) -->
+  <dialog id="help-dialog" closedby="any" aria-labelledby="help-title">
+    <div class="dialog-head">
+      <h2 class="panel-title" id="help-title">KEY BINDINGS</h2>
+      <button type="button" class="btn btn-yellow" id="btn-close-help">Close</button>
+    </div>
+    <ul class="key-list">
+      <li><kbd>V</kbd> <span>Switch between Overview and Walk player modes</span></li>
+      <li><kbd>W A S D</kbd> <span>Walk smoothly across the factory floor (with machine collision)</span></li>
+      <li><kbd>Shift</kbd> <span>Hold while walking to sprint</span></li>
+      <li><kbd>Space</kbd> <span>Hop / jump in Walk mode</span></li>
+      <li><kbd>F</kbd> <span>Open / enter the nearest machine control console in Walk mode</span></li>
+      <li><kbd>E</kbd> <span>Press or reset the nearest Emergency E-Stop pedestal in Walk mode</span></li>
+      <li><kbd>Double-Click Floor</kbd> <span>Lock mouse pointer for FPS mouse-look (Esc to release)</span></li>
+      <li><kbd>Mouse Drag</kbd> <span>Orbit in Overview mode · Look around in Walk mode</span></li>
+      <li><kbd>M</kbd> <span>Mute or unmute factory ambience &amp; alert tones</span></li>
+      <li><kbd>H</kbd> <span>Hide or show all panels for full-screen view</span></li>
+      <li><kbd>?</kbd> <span>Open or close this key-bindings list</span></li>
+    </ul>
+  </dialog>
+
+  <script defer src="./vendor/three-bundle.js"></script>
+  <script defer src="./sha256.js"></script>
+  <script defer src="./config.js"></script>
+  <script defer src="./audio.js"></script>
+  <script defer src="./engine.js"></script>
+  <script defer src="./scene.js"></script>
+  <script defer src="./app.js"></script>
+</body>
+</html>

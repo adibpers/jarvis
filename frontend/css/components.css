@@ -818,9 +818,9 @@ tbody tr:hover td {
     background: var(--smoke);
 }
 
-/* ── Ask JARVIS ──────────────────────────────────────────────────────────── */
+/* ── Ask ARGUS ──────────────────────────────────────────────────────────── */
 
-#view-ask-jarvis .card {
+#view-ask-argus .card {
     min-height: 560px;
 }
 
@@ -934,7 +934,7 @@ tbody tr:hover td {
         max-width: 94% !important;
     }
 
-    #view-ask-jarvis .card > div:last-child {
+    #view-ask-argus .card > div:last-child {
         align-items: stretch;
         flex-direction: column;
     }

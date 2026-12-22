@@ -1,6 +1,6 @@
 """
 agent/reasoner.py
-Minimal rule-based reasoning agent for JARVIS.
+Minimal rule-based reasoning agent for ARGUS.
 
 Takes a detection event, returns severity + category + proposed action.
 This is the rule-engine version; LLM-assisted reasoning is planned for Phase 8.

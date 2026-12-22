@@ -105,7 +105,7 @@ def main():
             cv2.putText(annotated, "q=quit  p=pause",
                         (10, h-22), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (150,150,150), 1)
 
-            cv2.imshow("JARVIS — YOLO Video Detection", annotated)
+            cv2.imshow("ARGUS — YOLO Video Detection", annotated)
 
             if writer:
                 writer.write(annotated)

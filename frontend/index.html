@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
-    <title>JARVIS | Live Dashboard</title>
+    <title>ARGUS | Live Dashboard</title>
 
     <script>
         (() => {
             let theme = "night";
             try {
-                if (localStorage.getItem("jarvis-theme") === "day") theme = "day";
+                if (localStorage.getItem("argus-theme") === "day") theme = "day";
             } catch (_) {
                 // Theme persistence is optional; night remains the safe default.
             }
@@ -34,7 +34,7 @@
     
     <header class="app-header">
         <div class="header-brand">
-            <div class="header-logo">JARVIS</div>
+            <div class="header-logo">ARGUS</div>
             <div class="header-descriptor">Manufacturing Intelligence</div>
         </div>
         <nav class="header-nav" id="main-nav">
@@ -46,7 +46,7 @@
             <a href="#worker-records" class="nav-link">Worker Records</a>
             <a href="#audit-reports" class="nav-link">Audit Reports</a>
             <a href="#risk-trends" class="nav-link">Risk Trends</a>
-            <a href="#ask-jarvis" class="nav-link">Ask JARVIS</a>
+            <a href="#ask-argus" class="nav-link">Ask ARGUS</a>
             <a href="#upload-inspect" class="nav-link">Upload & Inspect</a>
             <a href="#shift-handover" class="nav-link">Shift Handover</a>
             <a href="#audit-verification" class="nav-link">Audit Verification</a>
@@ -239,15 +239,15 @@
 
                     <h2 class="card-title" style="margin-top: var(--space-6);">Direct Fixes</h2>
                     <div style="display:flex; flex-direction:column; gap: var(--space-2); font-size: 0.75rem;">
-                        <button class="btn btn-secondary" onclick="JARVIS.Simulation.applyFix('Recalibrate Sensors')">Recalibrate Sensors</button>
-                        <button class="btn btn-secondary" onclick="JARVIS.Simulation.applyFix('Soft Reset')">Soft Reset</button>
-                        <button class="btn btn-secondary" onclick="JARVIS.Simulation.applyFix('Cooling Override')">Cooling Override</button>
-                        <button class="btn btn-secondary" onclick="JARVIS.Simulation.applyFix('Emergency Stop')">Emergency Stop</button>
-                        <button class="btn btn-secondary" onclick="JARVIS.Simulation.applyFix('Part Swap')">Part Swap</button>
-                        <button class="btn btn-secondary" onclick="JARVIS.Simulation.applyFix('Re-lubricate')">Re-lubricate</button>
-                        <button class="btn btn-secondary" onclick="JARVIS.Simulation.applyFix('Re-tension')">Re-tension</button>
-                        <button class="btn btn-secondary" onclick="JARVIS.Simulation.applyFix('Re-insulate')">Re-insulate</button>
-                        <button class="btn btn-secondary" onclick="JARVIS.Simulation.applyFix('Backup Power')">Backup Power</button>
+                        <button class="btn btn-secondary" onclick="ARGUS.Simulation.applyFix('Recalibrate Sensors')">Recalibrate Sensors</button>
+                        <button class="btn btn-secondary" onclick="ARGUS.Simulation.applyFix('Soft Reset')">Soft Reset</button>
+                        <button class="btn btn-secondary" onclick="ARGUS.Simulation.applyFix('Cooling Override')">Cooling Override</button>
+                        <button class="btn btn-secondary" onclick="ARGUS.Simulation.applyFix('Emergency Stop')">Emergency Stop</button>
+                        <button class="btn btn-secondary" onclick="ARGUS.Simulation.applyFix('Part Swap')">Part Swap</button>
+                        <button class="btn btn-secondary" onclick="ARGUS.Simulation.applyFix('Re-lubricate')">Re-lubricate</button>
+                        <button class="btn btn-secondary" onclick="ARGUS.Simulation.applyFix('Re-tension')">Re-tension</button>
+                        <button class="btn btn-secondary" onclick="ARGUS.Simulation.applyFix('Re-insulate')">Re-insulate</button>
+                        <button class="btn btn-secondary" onclick="ARGUS.Simulation.applyFix('Backup Power')">Backup Power</button>
                     </div>
                 </section>
             </div>
@@ -374,7 +374,7 @@
         <div id="view-worker-records" class="app-view">
             <div class="page-header">
                 <h1 class="page-title">Worker Records</h1>
-                <p class="page-subtitle">Historical safety compliance records. Ask JARVIS about any worker to hear what they have done.</p>
+                <p class="page-subtitle">Historical safety compliance records. Ask ARGUS about any worker to hear what they have done.</p>
             </div>
             <section class="card">
                 <table style="width: 100%; border-collapse: collapse; font-size: 0.875rem;">
@@ -633,7 +633,7 @@
                             <div style="position:absolute; top:8px; right:8px; width:20px; height:20px; border-top:2px solid var(--color-clay); border-right:2px solid var(--color-clay);"></div>
                             <div style="position:absolute; bottom:8px; left:8px; width:20px; height:20px; border-bottom:2px solid var(--color-clay); border-left:2px solid var(--color-clay);"></div>
                             <div style="position:absolute; bottom:8px; right:8px; width:20px; height:20px; border-bottom:2px solid var(--color-clay); border-right:2px solid var(--color-clay);"></div>
-                            <div style="position:absolute; bottom:8px; left:50%; transform:translateX(-50%); background:rgba(0,0,0,0.6); color:#fff; font-size:0.7rem; padding:3px 10px; border-radius:20px; letter-spacing:0.1em;">JARVIS SCANNING</div>
+                            <div style="position:absolute; bottom:8px; left:50%; transform:translateX(-50%); background:rgba(0,0,0,0.6); color:#fff; font-size:0.7rem; padding:3px 10px; border-radius:20px; letter-spacing:0.1em;">ARGUS SCANNING</div>
                         </div>
 
                         <!-- Idle placeholder -->
@@ -672,10 +672,10 @@
             </section>
         </div>
 
-        <!-- Ask JARVIS View -->
-        <div id="view-ask-jarvis" class="app-view">
+        <!-- Ask ARGUS View -->
+        <div id="view-ask-argus" class="app-view">
             <div class="page-header">
-                <h1 class="page-title">Ask JARVIS</h1>
+                <h1 class="page-title">Ask ARGUS</h1>
                 <p class="page-subtitle">Interactive AI conversational interface with active safety guardrail verification.</p>
             </div>
             <section class="card" style="max-width: 900px; display: flex; flex-direction: column; height: 560px;">
@@ -685,9 +685,9 @@
                         <div style="background: var(--color-surface); padding: var(--space-3); border-radius: var(--radius-md); font-size: 0.875rem; max-width: 85%; border: 1px solid var(--color-border); line-height: 1.5;">
                             <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
                                 <span class="badge badge-normal" style="font-size:0.7rem;">GUARDRAIL: ACTIVE</span>
-                                <span style="font-size:0.75rem; color:var(--color-muted);">JARVIS Assistant</span>
+                                <span style="font-size:0.75rem; color:var(--color-muted);">ARGUS Assistant</span>
                             </div>
-                            <strong>JARVIS:</strong> Hello Supervisor. I can answer from live <strong>worker records</strong> and the event log (PPE, fire, conveyor), plus project and guardrail questions. Try asking what a worker has done.
+                            <strong>ARGUS:</strong> Hello Supervisor. I can answer from live <strong>worker records</strong> and the event log (PPE, fire, conveyor), plus project and guardrail questions. Try asking what a worker has done.
                         </div>
                     </div>
                 </div>
@@ -698,13 +698,13 @@
                     <button class="btn btn-secondary chip-btn" style="font-size: 0.75rem; padding: 4px 10px;" data-prompt="Show worker records">Worker roster</button>
                     <button class="btn btn-secondary chip-btn" style="font-size: 0.75rem; padding: 4px 10px;" data-prompt="Show PPE records">PPE records</button>
                     <button class="btn btn-secondary chip-btn" style="font-size: 0.75rem; padding: 4px 10px;" data-prompt="Show fire records">Fire records</button>
-                    <button class="btn btn-secondary chip-btn" style="font-size: 0.75rem; padding: 4px 10px;" data-prompt="What is JARVIS and what does it provide?">What is JARVIS?</button>
+                    <button class="btn btn-secondary chip-btn" style="font-size: 0.75rem; padding: 4px 10px;" data-prompt="What is ARGUS and what does it provide?">What is ARGUS?</button>
                     <button class="btn btn-secondary chip-btn" style="font-size: 0.75rem; padding: 4px 10px;" data-prompt="Who created this project? Tell me about Group 12.">Project Team</button>
                 </div>
 
                 <!-- Chat Input -->
                 <div style="display: flex; gap: var(--space-2);">
-                    <input type="text" id="chat-input" placeholder="Ask about a worker (e.g. Sarah Miller), PPE/fire records, or the JARVIS project..." style="flex: 1; padding: 12px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: 0.875rem;">
+                    <input type="text" id="chat-input" placeholder="Ask about a worker (e.g. Sarah Miller), PPE/fire records, or the ARGUS project..." style="flex: 1; padding: 12px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: 0.875rem;">
                     <button id="btn-chat-send" class="btn btn-primary" style="padding: 0 20px;">Send</button>
                 </div>
             </section>

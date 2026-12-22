@@ -1,7 +1,7 @@
 import sqlite3
 
 def check_schema():
-    conn = sqlite3.connect('database/jarvis.db')
+    conn = sqlite3.connect('database/argus.db')
     cursor = conn.cursor()
     cursor.execute("PRAGMA table_info(email_notifications)")
     columns = cursor.fetchall()

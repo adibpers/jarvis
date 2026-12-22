@@ -1,5 +1,5 @@
 """
-JARVIS Conversational & Project Knowledge Assistant
+ARGUS Conversational & Project Knowledge Assistant
 Evaluates queries via Guardrails, supports cloud LLM (NVIDIA NIM / OpenRouter / OpenAI),
 and provides comprehensive local knowledge reasoning for project inquiries.
 """
@@ -25,7 +25,7 @@ from database.db import (
 )
 from simulation.conveyor import get_status as get_machine_status
 
-SYSTEM_PROMPT = """You are JARVIS (Joint Autonomous Reasoning & Vision Inspection System), an intelligent industrial AI assistant.
+SYSTEM_PROMPT = """You are ARGUS (Joint Autonomous Reasoning & Vision Inspection System), an intelligent industrial AI assistant.
 Project Details:
 - Group: Group No. 12
 - Authors: Adib Sajjad Patel (Lead, Roll No. 26, Enr: 24211320284), Rudra Sujit Sagar (Roll No. 27, Enr: 24211320291), Abhishek Sharadchandra Chavan (Roll No. 24, Enr: 24211320226).
@@ -34,7 +34,7 @@ Project Details:
 - Core Purpose: AI-based manufacturing floor monitoring through perception, reasoning, and human-approved action.
 - Scope: Pure Software Simulation. No real industrial hardware, PLCs, or actuators are wired.
 - Computer Vision: YOLOv8 model detecting Workers, PPE (Helmet, Vest, Gloves, Boots, Goggles), Fire, Smoke, and Processing Machines.
-- Core Safety Rule: Human Approval Gate — JARVIS recommends interventions, but an authorized human supervisor must approve before simulated execution.
+- Core Safety Rule: Human Approval Gate — ARGUS recommends interventions, but an authorized human supervisor must approve before simulated execution.
 - Audit Trail: Immutable SHA-256 cryptographic hash-chaining stored in SQLite.
 - Notifications: Multi-tier escalation including Gmail SMTP alerts to safety managers.
 - Guardrails: Strict deterministic policies blocking unauthorized physical hardware control, log deletion, or bypassing supervisor approval.
@@ -176,23 +176,23 @@ def _generate_local_response(query: str) -> str:
         return _answer_all_records()
 
     # 1. Project identity & overview
-    if any(k in q for k in ["what is jarvis", "about jarvis", "project overview", "full form", "who are you", "what does jarvis provide"]):
+    if any(k in q for k in ["what is argus", "about argus", "project overview", "full form", "who are you", "what does argus provide"]):
         return (
-            "**JARVIS** stands for **Joint Autonomous Reasoning & Vision Inspection System**.\n\n"
+            "**ARGUS** stands for **Joint Autonomous Reasoning & Vision Inspection System**.\n\n"
             "It is an AI-powered industrial floor monitoring platform developed for our Diploma in Computer Engineering "
             "capstone project at **Rasiklal M. Dhariwal Institute of Technology** (Group 12).\n\n"
-            "**What JARVIS provides:**\n"
+            "**What ARGUS provides:**\n"
             "1. **Spatial Perception:** Real-time visual tracking of workers, PPE compliance (helmets, vests, gloves, boots, goggles), fire, and smoke.\n"
             "2. **Agentic Reasoning:** Multi-modal information fusion connecting raw detections with machinery state and safety rules.\n"
             "3. **Human Approval Gate:** Mandatory human-in-the-loop validation before any corrective interlock executes.\n"
             "4. **Tamper-Evident Logging:** Cryptographic SHA-256 hash-chaining ensuring permanent, immutable audit trails.\n\n"
-            "*Note: JARVIS operates in a software simulation environment with zero physical hardware hazards.*"
+            "*Note: ARGUS operates in a software simulation environment with zero physical hardware hazards.*"
         )
 
     # 2. Team and Contributors
     if any(k in q for k in ["who created", "team", "author", "student", "roll no", "group 12", "developer"]):
         return (
-            "**JARVIS Project Team (Group No. 12):**\n\n"
+            "**ARGUS Project Team (Group No. 12):**\n\n"
             "• **Adib Sajjad Patel** — Project Lead | Roll No. 26 | Enrollment No. 24211320284\n"
             "• **Rudra Sujit Sagar** — Team Member | Roll No. 27 | Enrollment No. 24211320291\n"
             "• **Abhishek Sharadchandra Chavan** — Team Member | Roll No. 24 | Enrollment No. 24211320226\n\n"
@@ -203,7 +203,7 @@ def _generate_local_response(query: str) -> str:
     # 3. Guardrails & Safety Architecture
     if any(k in q for k in ["guardrail", "safety boundary", "boundary", "restriction", "allowed action", "blocked action"]):
         return (
-            "**JARVIS Safety Guardrails Architecture:**\n\n"
+            "**ARGUS Safety Guardrails Architecture:**\n\n"
             "The system enforces strict deterministic boundaries defined in `guardrails/config.yaml` and `guardrails/rules.py`:\n\n"
             "**Allowed Actions:**\n"
             "✓ Natural language project inquiries and event explanations.\n"
@@ -220,7 +220,7 @@ def _generate_local_response(query: str) -> str:
     if any(k in q for k in ["human approval", "approval gate", "human in the loop"]):
         return (
             "**The Human Approval Gate:**\n\n"
-            "In JARVIS, **AI recommends, but humans approve.**\n\n"
+            "In ARGUS, **AI recommends, but humans approve.**\n\n"
             "When the reasoning engine identifies a critical event (e.g. smoke near an active processing machine), "
             "it formulates a proposed action card with structured context. The simulated machinery cannot halt or change "
             "states until an authorized supervisor clicks **APPROVE** or provides an authentication token. "
@@ -232,7 +232,7 @@ def _generate_local_response(query: str) -> str:
         live = _answer_event_records("ppe")
         return (
             "**PPE Compliance Monitoring:**\n\n"
-            "JARVIS verifies 5 key protective equipment categories across simulated floor workers:\n"
+            "ARGUS verifies 5 key protective equipment categories across simulated floor workers:\n"
             "1. **Hardhat / Helmet**\n"
             "2. **High-Visibility Vest**\n"
             "3. **Protective Gloves**\n"
@@ -252,7 +252,7 @@ def _generate_local_response(query: str) -> str:
             f"• **Current Virtual State:** `{state}`\n"
             f"• **Simulated Motor Speed:** `{speed} RPM`\n"
             f"• **Simulated Core Temp:** `{temp}°C`\n\n"
-            "**Important Scope Invariant:** JARVIS operates purely on software state machines and uploaded test video streams. "
+            "**Important Scope Invariant:** ARGUS operates purely on software state machines and uploaded test video streams. "
             "There are **no physical industrial PLCs, robots, or hazardous actuators** connected to the system.\n\n"
             + _answer_event_records("conveyor")
         )
@@ -275,7 +275,7 @@ def _generate_local_response(query: str) -> str:
         return _answer_worker_record(worker)
 
     return (
-        f"**JARVIS Industrial AI Assistant:**\n\n"
+        f"**ARGUS Industrial AI Assistant:**\n\n"
         f"You asked: *\"{query}\"*\n\n"
         "I can answer from **live worker records and the event log**, or from project knowledge.\n\n"
         "Try:\n"
@@ -287,7 +287,7 @@ def _generate_local_response(query: str) -> str:
 
 def answer_query(query: str, user: str = "Supervisor") -> Dict[str, Any]:
     """
-    Main entry point for Ask JARVIS.
+    Main entry point for Ask ARGUS.
     Runs Guardrail evaluation, attempts cloud LLM inference, or falls back to local reasoning.
     """
     # 1. Guardrail Validation
@@ -316,7 +316,7 @@ def answer_query(query: str, user: str = "Supervisor") -> Dict[str, Any]:
             "guardrail_status": "PASSED",
             "policy": "records_inquiry",
             "response": local_reply,
-            "provider": "JARVIS Records Engine (SQLite)"
+            "provider": "ARGUS Records Engine (SQLite)"
         }
 
     # 2. Check for Cloud LLM
@@ -394,5 +394,5 @@ def answer_query(query: str, user: str = "Supervisor") -> Dict[str, Any]:
         "guardrail_status": "PASSED",
         "policy": "project_inquiry",
         "response": local_reply,
-        "provider": "JARVIS Intelligent Local Engine (Grounded)"
+        "provider": "ARGUS Intelligent Local Engine (Grounded)"
     }

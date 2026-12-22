@@ -44,7 +44,7 @@ from detection.inspect import run_inspection, save_upload, run_demo_inspection
 from simulation.physics import physics_engine
 import asyncio
 
-app = FastAPI(title="JARVIS API", description="JARVIS Manufacturing Monitoring API", version="1.0.0")
+app = FastAPI(title="ARGUS API", description="ARGUS Manufacturing Monitoring API", version="1.0.0")
 
 @app.on_event("startup")
 async def startup_event():
@@ -77,7 +77,7 @@ def serve_frontend():
 
 @app.get("/api")
 def read_root():
-    return {"status": "ok", "service": "JARVIS API"}
+    return {"status": "ok", "service": "ARGUS API"}
 
 @app.get("/api/health")
 def health_check():
@@ -335,7 +335,7 @@ async def inspect_upload(
             try:
                 dispatch_manual_email_alert(
                     event_id=result["event_id"],
-                    user="JARVIS Auto-Dispatch",
+                    user="ARGUS Auto-Dispatch",
                     role="System"
                 )
             except Exception as mail_err:
@@ -358,7 +358,7 @@ def inspect_demo(req: InspectDemoRequest):
             try:
                 dispatch_manual_email_alert(
                     event_id=result["event_id"],
-                    user="JARVIS Auto-Dispatch",
+                    user="ARGUS Auto-Dispatch",
                     role="System"
                 )
             except Exception as mail_err:
@@ -537,9 +537,9 @@ class ChatRequest(BaseModel):
     user: Optional[str] = "Supervisor"
 
 @app.post("/api/ai/chat")
-def chat_with_jarvis(req: ChatRequest):
+def chat_with_argus(req: ChatRequest):
     """
-    Endpoint for 'Ask JARVIS'.
+    Endpoint for 'Ask ARGUS'.
     Evaluates conversational inputs against system Guardrails,
     and returns LLM responses for project and safety inquiries.
     """

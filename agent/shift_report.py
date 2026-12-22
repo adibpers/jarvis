@@ -1,6 +1,6 @@
 """
 agent/shift_report.py
-Automated Shift Handover Report Generator for JARVIS (SRS FR-15 / Proposal Section 6.3).
+Automated Shift Handover Report Generator for ARGUS (SRS FR-15 / Proposal Section 6.3).
 
 Generates plain-English shift handover summaries for oncoming supervisors using
 LLM reasoning (NVIDIA NIM / OpenRouter / OpenAI) with graceful local degradation (NFR-7).
@@ -179,7 +179,7 @@ def generate_shift_report(start_time: Optional[str] = None, end_time: Optional[s
                 })
 
             system_prompt = (
-                "You are JARVIS, an autonomous industrial reasoning assistant on a manufacturing plant floor. "
+                "You are ARGUS, an autonomous industrial reasoning assistant on a manufacturing plant floor. "
                 "Generate a professional, structured plain-English Shift Handover Report for the oncoming shift supervisor. "
                 "Highlight key safety violations (PPE), hazard detections (fire/smoke), conveyor mechanical faults, "
                 "unresolved pending approvals, and prioritized recommendations for the next shift."

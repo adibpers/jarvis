@@ -13,7 +13,7 @@ print(f"  SENDER_PASSWORD: {'SET (hidden)' if os.getenv('SENDER_PASSWORD') else 
 
 print("\n2. Last 10 rows of email_notifications:")
 try:
-    conn = sqlite3.connect('database/jarvis.db')
+    conn = sqlite3.connect('database/argus.db')
     conn.row_factory = sqlite3.Row
     cursor = conn.cursor()
     cursor.execute("SELECT * FROM email_notifications ORDER BY sent_at DESC LIMIT 10")

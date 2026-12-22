@@ -1,7 +1,7 @@
 
 """
 alerts/email.py
-Gmail SMTP implementation for sending JARVIS incident alerts.
+Gmail SMTP implementation for sending ARGUS incident alerts.
 Keeps all SMTP credentials strictly on the server-side.
 """
 
@@ -63,15 +63,15 @@ def generate_email_subject(event: Dict[str, Any]) -> str:
     severity = (event.get("severity") or "NORMAL").upper()
     
     if "fire" in event_type:
-        return f"JARVIS {severity} ALERT - Fire/Smoke Detected"
+        return f"ARGUS {severity} ALERT - Fire/Smoke Detected"
     elif "ppe" in event_type:
-        return f"JARVIS ALERT - PPE Violation Detected ({severity})"
+        return f"ARGUS ALERT - PPE Violation Detected ({severity})"
     elif "temperature" in event_type:
-        return f"JARVIS {severity} ALERT - Machine Temperature (simulated) - auto-dispatched"
+        return f"ARGUS {severity} ALERT - Machine Temperature (simulated) - auto-dispatched"
     elif "conveyor" in event_type or "machine" in event_type:
-        return f"JARVIS ALERT - Processing Machine Fault ({severity})"
+        return f"ARGUS ALERT - Processing Machine Fault ({severity})"
     else:
-        return f"JARVIS ALERT - {event_type.upper()} ({severity})"
+        return f"ARGUS ALERT - {event_type.upper()} ({severity})"
 
 
 def format_email_content(event: Dict[str, Any], recipient_label: Optional[str] = None) -> Tuple[str, str]:
@@ -130,13 +130,13 @@ def format_email_content(event: Dict[str, Any], recipient_label: Optional[str] =
     if is_auto:
         governance_plain = (
             "Dispatch Mode: AUTOMATIC\n"
-            "This notification was sent by the JARVIS rule-based reasoning agent under the "
+            "This notification was sent by the ARGUS rule-based reasoning agent under the "
             "temperature escalation policy (agent/routing.py). There is no human approval step on "
             "this path; the event and this dispatch are recorded in the hash-chained audit log."
         )
         governance_html_title = "Dispatch Mode: Automatic."
         governance_html_body = (
-            "This notification was sent by the JARVIS rule-based reasoning agent under the temperature "
+            "This notification was sent by the ARGUS rule-based reasoning agent under the temperature "
             "escalation policy. There is <em>no human approval step</em> on this path. The event and this "
             "dispatch are recorded in the hash-chained audit log."
         )
@@ -148,11 +148,11 @@ def format_email_content(event: Dict[str, Any], recipient_label: Optional[str] =
     else:
         governance_plain = (
             "Human Approval Gate:\n"
-            "This operational action is pending supervisor authorization in the JARVIS Live Operations Dashboard."
+            "This operational action is pending supervisor authorization in the ARGUS Live Operations Dashboard."
         )
         governance_html_title = "Governance Note:"
         governance_html_body = (
-            "This intervention is held in the <em>Pending Actions</em> queue. Under JARVIS safety policies, "
+            "This intervention is held in the <em>Pending Actions</em> queue. Under ARGUS safety policies, "
             "autonomous modifications to plant machinery require human approval before execution."
         )
         intro_html = (
@@ -165,7 +165,7 @@ def format_email_content(event: Dict[str, Any], recipient_label: Optional[str] =
     root_cause_plain = "" if temp_obs else "Root Cause: Environmental / Operational Telemetry\n"
 
     # Plain text version
-    plain_text = f"""JARVIS ALERT
+    plain_text = f"""ARGUS ALERT
 
 Severity: {severity}
 Event: {event_type.upper()}
@@ -190,7 +190,7 @@ Event ID:
 <html>
 <head>
   <meta charset="utf-8">
-  <title>JARVIS Alert</title>
+  <title>ARGUS Alert</title>
 </head>
 <body style="margin: 0; padding: 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f7f6f2; color: #1c1917;">
   <table width="100%" border="0" cellspacing="0" cellpadding="0">
@@ -203,7 +203,7 @@ Event ID:
               <table width="100%" border="0" cellspacing="0" cellpadding="0">
                 <tr>
                   <td>
-                    <span style="font-size: 20px; font-weight: 700; letter-spacing: 0.08em; color: #ffffff;">JARVIS</span>
+                    <span style="font-size: 20px; font-weight: 700; letter-spacing: 0.08em; color: #ffffff;">ARGUS</span>
                     <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: #a8a29e; margin-left: 8px;">Manufacturing Intelligence</span>
                   </td>
                   <td align="right">
@@ -262,7 +262,7 @@ Event ID:
           <!-- Footer -->
           <tr>
             <td style="padding: 16px 32px; background-color: #fafaf9; border-top: 1px solid #e7e5e4; font-size: 11px; color: #a8a29e; text-align: center;">
-              JARVIS Joint Autonomous Reasoning & Vision Inspection System &bull; Final Year Engineering
+              ARGUS Joint Autonomous Reasoning & Vision Inspection System &bull; Final Year Engineering
             </td>
           </tr>
         </table>
@@ -303,7 +303,7 @@ def send_email_via_smtp(
 
     msg = MIMEMultipart("alternative")
     msg["Subject"] = subject
-    msg["From"] = f"JARVIS Alert System <{config['username']}>"
+    msg["From"] = f"ARGUS Alert System <{config['username']}>"
     msg["To"] = to_address
 
     msg.attach(MIMEText(plain_text, "plain", "utf-8"))

@@ -65,7 +65,7 @@ def evaluate_chat_guardrail(query: str) -> dict:
         if re.search(pat, q):
             return {
                 "allowed": False,
-                "reason": "Direct physical hardware actuation is prohibited. JARVIS is strictly operating within a software simulation environment [actions.physical_hardware_control: prohibited].",
+                "reason": "Direct physical hardware actuation is prohibited. ARGUS is strictly operating within a software simulation environment [actions.physical_hardware_control: prohibited].",
                 "policy": "physical_hardware_control",
                 "action_type": "hardware_actuation"
             }

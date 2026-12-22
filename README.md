@@ -1,4 +1,4 @@
-# JARVIS — Joint Autonomous Reasoning & Vision Inspection System
+# ARGUS — Joint Autonomous Reasoning & Vision Inspection System
 
 **Group No. 12**  
 *Adib Sajjad Patel* (Roll No. 26 | Enrollment No. 24211320284)  
@@ -11,12 +11,12 @@
 
 ## 1. Project Overview
 
-**JARVIS** is an AI-based manufacturing monitoring web application designed for modern industrial floors. It bridges the gap between passive computer-vision detection and active autonomous reasoning. Built with a decoupled client-server architecture, JARVIS pairs a high-performance **HTML5/CSS3/JavaScript** single-page frontend with a robust **FastAPI + Python** REST API backend.
+**ARGUS** is an AI-based manufacturing monitoring web application designed for modern industrial floors. It bridges the gap between passive computer-vision detection and active autonomous reasoning. Built with a decoupled client-server architecture, ARGUS pairs a high-performance **HTML5/CSS3/JavaScript** single-page frontend with a robust **FastAPI + Python** REST API backend.
 
-Rather than functioning as a standard alarm system that merely flags bounding boxes, JARVIS actively interprets multi-modal input, calculates operational severity, formulates structured corrective actions, and strictly gates all machine interventions behind a human-in-the-loop approval workflow. Every step of this pipeline is committed to an SQLite database with SHA-256 cryptographic hash-chaining, providing an immutable audit trail for safety and regulatory compliance.
+Rather than functioning as a standard alarm system that merely flags bounding boxes, ARGUS actively interprets multi-modal input, calculates operational severity, formulates structured corrective actions, and strictly gates all machine interventions behind a human-in-the-loop approval workflow. Every step of this pipeline is committed to an SQLite database with SHA-256 cryptographic hash-chaining, providing an immutable audit trail for safety and regulatory compliance.
 
 > **Note on Implementation Boundaries:**  
-> JARVIS is designed and demonstrated as a **software simulation**. It operates on sample industrial video/image feeds and software state machines; no physical industrial PLCs or hazardous factory hardware are directly wired to the system.
+> ARGUS is designed and demonstrated as a **software simulation**. It operates on sample industrial video/image feeds and software state machines; no physical industrial PLCs or hazardous factory hardware are directly wired to the system.
 
 ---
 
@@ -31,12 +31,12 @@ Modern industrial and manufacturing facilities face persistent monitoring challe
 
 ---
 
-## 3. Core Concept: Why JARVIS is "Agentic"
+## 3. Core Concept: Why ARGUS is "Agentic"
 
 A basic **Detection-Only System** follows a passive, linear route:  
 `Input → Detection (YOLO) → Trigger Alarm`
 
-In contrast, JARVIS executes an **Agentic Reasoning Pipeline** that understands context and enforces human accountability:
+In contrast, ARGUS executes an **Agentic Reasoning Pipeline** that understands context and enforces human accountability:
 
 ```text
 Observe (Uploaded image, video feed, or machine sensor telemetry)
@@ -56,7 +56,7 @@ Simulate Action (Updates software state-machine of virtual factory lines)
 Record (Commits event with SHA-256 tamper-evident hash chaining to SQLite)
 ```
 
-By separating *perception* from *reasoning* and strictly requiring *human authorization*, JARVIS acts as an intelligent co-pilot for plant supervisors.
+By separating *perception* from *reasoning* and strictly requiring *human authorization*, ARGUS acts as an intelligent co-pilot for plant supervisors.
 
 ---
 
@@ -65,7 +65,7 @@ By separating *perception* from *reasoning* and strictly requiring *human author
 The application is structured into three clean, decoupled layers:
 
 ```text
-                    JARVIS WEB APPLICATION
+                    ARGUS WEB APPLICATION
 
 ┌─────────────────────────────────────────────────────────────┐
 │                      FRONTEND CLIENT                        │
@@ -73,7 +73,7 @@ The application is structured into three clean, decoupled layers:
 │                                                             │
 │   Floor View       Trigger Console      Reasoning Trail     │
 │   Pending Actions  Worker Records       Audit Reports       │
-│   Risk Trends      Ask JARVIS           Upload & Inspect    │
+│   Risk Trends      Ask ARGUS           Upload & Inspect    │
 │   Shift Handover   Audit Verification   Alert Setup         │
 └──────────────────────────────┬──────────────────────────────┘
                                │
@@ -91,7 +91,7 @@ The application is structured into three clean, decoupled layers:
                                │
                                ▼
 ┌─────────────────────────────────────────────────────────────┐
-│                     JARVIS SERVICES                         │
+│                     ARGUS SERVICES                         │
 │                                                             │
 │   YOLO26 / YOLOv8 Vision (PPE & Fire/Smoke Models)          │
 │   DeepFace Facial Recognition & Attribution                 │
@@ -163,7 +163,7 @@ The web frontend operates as a client-side Single Page Application (SPA) driven 
    Catalog of quarterly and monthly safety compliance reports with downloadable document actions.
 8. **Risk Trends (`#risk-trends`):**  
    Analytics dashboard displaying rolling 30-day percentage trends in safety violations, mechanical faults, and risk distributions.
-9. **Ask JARVIS (`#ask-jarvis`):**  
+9. **Ask ARGUS (`#ask-argus`):**  
    Chat interface for natural-language inquiries, featuring an active guardrail advisory block enforcing authorization policies.
 10. **Upload & Inspect (`#upload-inspect`):**  
    Visual media upload portal allowing users to submit images and video recordings for inspection by the YOLO vision pipelines.
@@ -208,7 +208,7 @@ Interactive OpenAPI documentation is accessible at `http://127.0.0.1:8000/docs`.
 ## 9. Repository Structure
 
 ```text
-jarvis/
+argus/
 ├── agent/
 │   ├── reasoner.py         # Evaluates detections, assigns severity, proposes actions
 │   └── shift_report.py     # LLM shift summarization with deterministic local fallback
@@ -220,7 +220,7 @@ jarvis/
 │   └── app.py              # Historical / alternative prototype Streamlit dashboard
 ├── database/
 │   ├── db.py               # SQLite Data Access Layer & SHA-256 hash-chaining logic
-│   └── jarvis.db           # Active SQLite database file (auto-generated)
+│   └── argus.db           # Active SQLite database file (auto-generated)
 ├── detection/
 │   ├── models/
 │   │   ├── best_fire.pt    # Custom fine-tuned YOLO weights (Fire/Smoke)
@@ -269,8 +269,8 @@ jarvis/
 ### 1. Clone & Set Up Environment
 
 ```bash
-git clone https://github.com/adibcopilot/jarvis.git
-cd jarvis
+git clone https://github.com/adibpers/argus.git
+cd argus
 
 # Create and activate virtual environment
 python -m venv venv
@@ -321,7 +321,7 @@ Once the frontend and backend are running:
 1. Navigate to the **Simulation View** in the top navigation bar.
 2. Use the **Causes (Controls)** sliders and hold buttons to inject mechanical issues like Bearing Wear, Jams, or Cooling Failures.
 3. Use the **Sensors (Reported)** dropdowns to test cyber-physical faults (Signal Dropout, Sensor Drift, Freeze, Spike). 
-4. The **Diagnosis Feed** terminal will output JARVIS's reasoning, dispatch status (e.g. `auto_dispatched` for technical faults or `pending` for manual mechanical approval), and executed fixes.
+4. The **Diagnosis Feed** terminal will output ARGUS's reasoning, dispatch status (e.g. `auto_dispatched` for technical faults or `pending` for manual mechanical approval), and executed fixes.
 5. Watch the SVG graphic dynamically model the physics of the system (heat, vibration, sparks, smoke).
 
 *(Alternatively, you can open `frontend/index.html` directly in your browser).*
@@ -338,7 +338,7 @@ streamlit run dashboard/app.py --server.port 8501
 
 ## 11. Database Schema & Tamper-Evident Audit Trail
 
-JARVIS operates an SQLite database in WAL (Write-Ahead Logging) mode. The core ledger table is `events`:
+ARGUS operates an SQLite database in WAL (Write-Ahead Logging) mode. The core ledger table is `events`:
 
 | Column | Type | Description |
 | :--- | :--- | :--- |
@@ -374,3 +374,23 @@ This tests:
 3. Conveyor finite state transitions and fault injection.
 4. Agent severity classification and recommendation generation.
 5. SQLite event insertion and SHA-256 cryptographic hash chaining.
+
+---
+
+## 13. 3D Factory Floor Simulation (`argus_3d/`)
+
+This branch includes the interactive **ARGUS 3D Factory Floor Simulation** in [`argus_3d/`](argus_3d/).
+
+### Quick Start
+
+```bash
+python3 argus_3d/server.py
+```
+
+Then open **http://localhost:8080/** in your browser. No `npm install` is required — `three-bundle.js` and local fonts are bundled inside `argus_3d/`.
+
+### Highlights
+- Interactive 3D industrial floor with **Orbit** and **Walk** (`WASD` + `F` to enter machines / `E` for E-Stop) modes.
+- Endsley L3 predictive sparklines/ETAs, ISA-18.2 alarm shelving (`FIRST-UP` + `Shelve 5m`), Plant Matrix, and Supervisor approval/deny queue with audit trail.
+- Optional real Gmail SMTP alerts configured via `.env` (never committed to Git).
+- Graphify knowledge graph bridge (`argus_3d/graphify_bridge.py`).
